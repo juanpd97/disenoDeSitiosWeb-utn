@@ -1,69 +1,73 @@
 // ------------------------ validar fecha nacimiento ----------------------
 
 document.addEventListener('DOMContentLoaded', function() {
-    var tooltips = document.querySelectorAll('[data-toggle="tooltip"]');
-    var tooltipInstances = new bootstrap.Tooltip(tooltips);
-  });
- 
-function validarFormulario() {
-    const fechaNacimiento = new Date(document.getElementById('fechaNacimiento').value);
-    const fechaActual = new Date();
-    const edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
-
-    if (fechaNacimiento > fechaActual || edad < 18) {
-
-      const tooltip = new bootstrap.Tooltip(document.getElementById('fechaNacimiento'));
-      tooltip.show();
-      return false;
-    }
-
-    return true;
+  const tooltipElements = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  if (window.bootstrap && tooltipElements.length > 0) {
+    tooltipElements.forEach(function(element) {
+      new bootstrap.Tooltip(element);
+    });
   }
 
-//   ---------------------  recuperar contrasena ------------------------------
+  const enlaceRecuperarContrasena = document.getElementById('recuperarContrasena');
+  const enlaceVolver = document.getElementById('volverIniciarSesion');
+  const formularioIniciarSesion = document.getElementById('formulario-iniciarSesion');
+  const formularioRecuperarContrasena = document.getElementById('formulario-recuperarContrasena');
 
-document.addEventListener('DOMContentLoaded', function() {
-    const enlaceRecuperarContrasena = document.getElementById('recuperarContrasena');
-    const formularioIniciarSesion = document.getElementById('formulario-iniciarSesion');
-    const formularioRecuperarContrasena = document.getElementById('formulario-recuperarContrasena');
-
+  if (enlaceRecuperarContrasena && formularioIniciarSesion && formularioRecuperarContrasena) {
     enlaceRecuperarContrasena.addEventListener('click', function(event) {
       event.preventDefault();
-
-      
       formularioIniciarSesion.classList.add('d-none');
       formularioRecuperarContrasena.classList.remove('d-none');
     });
-  });
+  }
 
-//   --------------- volver --------------
-document.addEventListener('DOMContentLoaded', function() {
-    const enlacevolver = document.getElementById('volverIniciarSesion');
-    const formularioIniciarSesion = document.getElementById('formulario-iniciarSesion');
-    const formularioRecuperarContrasena = document.getElementById('formulario-recuperarContrasena');
-
-    enlacevolver.addEventListener('click', function(event) {
+  if (enlaceVolver && formularioIniciarSesion && formularioRecuperarContrasena) {
+    enlaceVolver.addEventListener('click', function(event) {
       event.preventDefault();
-
       formularioIniciarSesion.classList.remove('d-none');
       formularioRecuperarContrasena.classList.add('d-none');
     });
-  });
-
-
-
-//   ---------- volver a reproducir video ----------
-
-document.addEventListener('DOMContentLoaded', function() {
-  const videoPlayer = document.getElementById('videoBanner');
-
-  function restartVideo() {
-    videoPlayer.currentTime = 0;
-    videoPlayer.play();
   }
 
-  videoPlayer.play();
+  const videoPlayer = document.getElementById('videoBanner');
+  if (videoPlayer) {
+    function restartVideo() {
+      videoPlayer.currentTime = 0;
+      videoPlayer.play();
+    }
 
-  setInterval(restartVideo, 10000);
+    videoPlayer.play();
+    setInterval(restartVideo, 10000);
+  }
 });
+
+function validarFormulario() {
+  const fechaNacimientoInput = document.getElementById('fechaNacimiento');
+  if (!fechaNacimientoInput || !fechaNacimientoInput.value) {
+    return false;
+  }
+
+  const fechaNacimiento = new Date(fechaNacimientoInput.value);
+  const fechaActual = new Date();
+
+  let edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
+  const mesActual = fechaActual.getMonth();
+  const diaActual = fechaActual.getDate();
+  const mesNacimiento = fechaNacimiento.getMonth();
+  const diaNacimiento = fechaNacimiento.getDate();
+
+  if (mesActual < mesNacimiento || (mesActual === mesNacimiento && diaActual < diaNacimiento)) {
+    edad--;
+  }
+
+  if (fechaNacimiento > fechaActual || edad < 18) {
+    if (window.bootstrap && fechaNacimientoInput) {
+      const tooltip = bootstrap.Tooltip.getOrCreateInstance(fechaNacimientoInput);
+      tooltip.show();
+    }
+    return false;
+  }
+
+  return true;
+}
 

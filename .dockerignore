@@ -1,0 +1,9 @@
+.git
+.gitignore
+.vscode
+
+scss
+
+Dockerfile
+docker-compose.yml
+README.md
